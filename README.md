@@ -69,6 +69,20 @@ clasp deploy -i <DEPLOYMENT_ID> -d "Mo ta phien ban"
 
 Link Web App `/exec` không đổi sau mỗi lần deploy, nên link dùng cho Zalo giữ nguyên.
 
+### 4. Đẩy mã nguồn lên GitHub
+
+Repo GitHub: <https://github.com/quynch2k3/zalobot>
+
+Trên máy đã giải nén PortableGit tại `%LOCALAPPDATA%\zalobot-tools\PortableGit`, chỉ cần chạy `push_github.bat` (có thể truyền mô tả thay đổi hoặc nhấn Enter để dùng mô tả mặc định) để tự động `git add -A`, commit và push lên nhánh `main`.
+
+Hoặc thủ công:
+
+```powershell
+git add -A
+git commit -m "Mo ta thay doi"
+git push
+```
+
 ## Quy trình thanh toán VietQR (thủ công)
 
 1. Cán bộ cấu hình Ngân hàng / Số tài khoản / Tên chủ tài khoản / Kiểu ảnh QR tại mục **Thanh toán QR**.
@@ -102,6 +116,7 @@ Không cần API token, webhook hay kết nối SePay.
 ├─ .clasp.json              # Script ID (không phải bí mật)
 ├─ .claspignore
 ├─ deploy.bat
+├─ push_github.bat
 ├─ setup_clasp.bat
 ├─ secrets.gs.example
 ├─ .gitignore
