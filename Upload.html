@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nộp Tài Liệu Hồ Sơ - Chi Đoàn ĐBDC Số IV</title>
+  <style>
+    :root {
+      --civic-blue: #1b365d;
+      --civic-blue-mid: #142947;
+      --civic-blue-soft: #eef2f6;
+      --civic-blue-line: #c4ccd6;
+      --civic-red: #991b1b;
+      --bg-page: #f1f2f4;
+      --bg-card: #ffffff;
+      --bg-subtle: #f5f6f8;
+      --text-main: #1f2937;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --border: #c8cdd5;
+      --border-strong: #adb5bf;
+      --success: #1f6b24;
+      --success-bg: #eef9ee;
+      --success-line: #9ed99e;
+      --danger: #991b1b;
+      --danger-bg: #fef2f2;
+      --danger-line: #e6a2a2;
+      --warn: #9c6500;
+      --warn-bg: #fffbe6;
+      --warn-line: #e6c65c;
+      --radius-lg: 2px;
+      --radius-md: 2px;
+      --radius-sm: 2px;
+      --shadow-card: none;
+      --transition-fast: 0s;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .top-banner {
+      background: #1b365d;
+      color: #ffffff;
+      border-bottom: 1px solid #10223b;
+    }
+
+    .top-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 2px;
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-unit {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #cfe3ff;
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #002d5a;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .top-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 20px auto 36px;
+      padding: 0 20px;
+    }
+
+    .record-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .meta-cell {
+      min-width: 0;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .meta-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--civic-blue);
+      background: var(--civic-blue-soft);
+      border: 1px solid var(--civic-blue-line);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 2px;
+      background: var(--civic-blue-soft);
+      color: var(--civic-blue);
+      border: 1px solid var(--civic-blue-line);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+      position: relative;
+    }
+
+    .dropzone:hover,
+    .dropzone:focus-within,
+    .dropzone.drag-over {
+      border-color: var(--civic-blue-mid);
+      background: var(--civic-blue-soft);
+    }
+
+    .dropzone.is-disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .dropzone-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--civic-blue);
+    }
+
+    .dropzone-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0 0 4px;
+    }
+
+    .dropzone-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin: 0 0 12px;
+    }
+
+    .dropzone-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--civic-blue-mid);
+      background: #ffffff;
+      color: var(--civic-blue);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .dropzone:hover .dropzone-btn {
+      background: var(--civic-blue-mid);
+      color: #ffffff;
+    }
+
+    .batch-toolbar {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: none;
+      animation: rowIn 0.18s ease-out;
+    }
+
+    .batch-toolbar.visible {
+      display: block;
+    }
+
+    .batch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .batch-stats {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .batch-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-ghost.danger:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger-line);
+      color: var(--danger);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .global-progress-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .global-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--civic-blue-mid);
+      transition: width 0.22s ease;
+    }
+
+    .global-progress-fill.is-active {
+      background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.22) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(255, 255, 255, 0.22) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 28px 28px;
+      animation: stripeMove 0.9s linear infinite;
+    }
+
+    .global-progress-fill.is-done {
+      background: var(--success);
+    }
+
+    .queue-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .queue-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: rowIn 0.16s ease-out;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .queue-item.is-uploading {
+      border-color: var(--civic-blue-line);
+      background: #fafcff;
+    }
+
+    .queue-item.is-done {
+      border-color: var(--success-line);
+      background: #f8fef9;
+    }
+
+    .queue-item.is-error {
+      border-color: var(--danger-line);
+      background: #fffafa;
+    }
+
+    .thumb-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 2px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--civic-blue);
+      letter-spacing: 0.03em;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-box.is-video { color: #7c3aed; background: #f5f3ff; border-color: #ddd6fe; }
+    .thumb-box.is-pdf { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+
+    .item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-state {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .item-state.done { color: var(--success); }
+    .item-state.err { color: var(--danger); }
+    .item-state.uploading { color: var(--civic-blue); }
+
+    .item-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .item-size {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .item-track {
+      flex: 1;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .item-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--civic-blue-mid);
+      transition: width 0.16s ease;
+    }
+
+    .queue-item.is-done .item-fill { background: var(--success); }
+    .queue-item.is-error .item-fill { background: var(--danger); }
+
+    .btn-remove {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .btn-remove:hover:not(:disabled) {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-remove:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .submit-row {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--civic-blue);
+      color: #ffffff;
+      border: 1px solid var(--civic-blue);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--civic-blue-mid);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      border-color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .spinner-dark {
+      width: 15px;
+      height: 15px;
+      border: 2px solid #cbd5e1;
+      border-top-color: var(--civic-blue);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      animation: rowIn 0.18s ease-out;
+    }
+
+    .status-banner.visible { display: flex; }
+    .status-banner.info { background: var(--civic-blue-soft); border-color: var(--civic-blue-line); color: var(--civic-blue); }
+    .status-banner.success { background: var(--success-bg); border-color: var(--success-line); color: var(--success); }
+    .status-banner.error { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger); }
+    .status-banner.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
+
+    .submitted-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .submitted-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      animation: rowIn 0.16s ease-out;
+    }
+
+    .submitted-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .submitted-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--civic-blue);
+      flex-shrink: 0;
+    }
+
+    .submitted-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .submitted-size {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .guide-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .guide-box strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .guide-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .guide-box li + li {
+      margin-top: 3px;
+    }
+
+    .error-card {
+      max-width: 560px;
+      margin: 32px auto;
+      background: #ffffff;
+      border: 1px solid var(--danger-line);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .error-card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--danger);
+    }
+
+    .error-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 880px) {
+      .record-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .top-banner-inner {
+        padding: 14px 14px;
+      }
+      .page-shell {
+        padding: 0 12px;
+        margin-top: 16px;
+      }
+      .record-strip {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px;
+      }
+      .brand-title {
+        font-size: 16px;
+      }
+      .dropzone {
+        padding: 22px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="initCfgHolder" data-cfg="<?= initialConfigJson ?>" style="display:none;"></div>
+
+  <header class="top-banner">
+    <div class="top-banner-inner">
+      <div class="brand-group">
+        <div class="brand-logo-wrap">
+          <img
+            class="brand-logo"
+            src="https://cdn.haitrieu.com/wp-content/uploads/2021/11/Logo-Doan-Thanh-NIen-Cong-San-Ho-Chi-Minh-1.png"
+            alt="Logo Đoàn TNCS Hồ Chí Minh"
+          >
+        </div>
+        <div class="brand-text">
+          <div id="brandUnitName" class="brand-unit">Chi Đoàn ĐBDC Số IV – Đoàn TNCS Hồ Chí Minh Phường Ba Đình</div>
+          <h1 class="brand-title">Cổng Nộp Tài Liệu &amp; Minh Chứng Hồ Sơ</h1>
+        </div>
+      </div>
+      <div class="top-badge">
+        <span class="top-badge-dot"></span>
+        <span>Tiếp nhận trực tuyến</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div id="errorView" class="error-card" style="display:none;">
+      <h2>Không thể truy cập hồ sơ</h2>
+      <p id="errorViewMsg">Đường dẫn không hợp lệ hoặc hồ sơ không tồn tại trên hệ thống.</p>
+    </div>
+
+    <div id="appView" style="display:none;">
+      <section class="record-strip" aria-label="Thông tin hồ sơ">
+        <div class="meta-cell">
+          <div class="meta-label">Mã hồ sơ</div>
+          <div class="meta-value"><span id="metaMa" class="meta-code">--</span></div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Chuyên mục / Sự kiện</div>
+          <div class="meta-value" id="metaEvent">--</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Thời gian tiếp nhận</div>
+          <div class="meta-value" id="metaTime">--</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Trạng thái hồ sơ</div>
+          <div class="meta-value"><span id="metaStatus" class="status-chip">--</span></div>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <section class="card" aria-label="Khu vực tải tệp lên">
+          <div class="card-header">
+            <h2 class="card-title">Tải lên tài liệu / minh chứng</h2>
+            <span class="card-subtitle">Không giới hạn dung lượng</span>
+          </div>
+          <div class="card-body">
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả tệp vào đây">
+              <input id="fileInput" type="file" multiple style="display:none;">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <p class="dropzone-title">Kéo thả tệp vào đây hoặc nhấn để chọn</p>
+              <p class="dropzone-desc">Hỗ trợ chọn nhiều ảnh, video, PDF, văn bản cùng một lúc</p>
+              <span class="dropzone-btn">+ Chọn tệp từ thiết bị</span>
+            </div>
+
+            <div id="batchToolbar" class="batch-toolbar">
+              <div class="batch-top">
+                <span id="batchStats" class="batch-stats">0 tệp</span>
+                <div class="batch-actions">
+                  <button id="btnAddMore" type="button" class="btn-ghost">+ Thêm tệp</button>
+                  <button id="btnClearAll" type="button" class="btn-ghost danger">Xóa danh sách</button>
+                </div>
+              </div>
+              <div class="global-progress-track">
+                <div id="globalProgressFill" class="global-progress-fill"></div>
+              </div>
+            </div>
+
+            <div id="queueList" class="queue-list"></div>
+
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#334155; margin:12px 0 4px; cursor:pointer; user-select:none;">
+              <input id="chkOptimizeImg" type="checkbox" checked style="width:15px; height:15px; accent-color:var(--civic-blue); cursor:pointer;" />
+              <span>Tối ưu dung lượng ảnh khi gửi (tải nhanh hơn trên 3G/4G, vẫn giữ nét rõ chữ &amp; mã QR)</span>
+            </label>
+
+            <div class="submit-row">
+              <button id="btnSubmit" type="button" class="btn-primary" disabled>
+                <span>Gửi tệp lên hồ sơ</span>
+              </button>
+            </div>
+
+            <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+            <div class="guide-box">
+              <strong>Lưu ý khi nộp trực tuyến:</strong>
+              <ul>
+                <li>Có thể chọn hàng loạt nhiều ảnh, video hoặc tài liệu cùng lúc, hệ thống sẽ tự động chia luồng và tải lần lượt ổn định.</li>
+                <li>Giữ nguyên trang cho đến khi hệ thống thông báo hoàn tất để đảm bảo tất cả tệp được lưu đầy đủ.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card" aria-label="Danh sách tệp đã nộp">
+          <div class="card-header">
+            <h2 class="card-title">Tệp đã nộp trong hồ sơ</h2>
+            <span id="submittedCount" class="card-subtitle">Đang kiểm tra...</span>
+          </div>
+          <div class="card-body">
+            <div id="submittedContainer">
+              <div class="empty-state">Đang tải danh sách...</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var CONCURRENCY = 3;
+      var CHUNK_SIZE = 4 * 1024 * 1024;
+      var MAX_RETRIES = 3;
+      var FINALIZE_BATCH = 25;
+
+      var pageCfg = {};
+      var queue = [];
+      var nextItemId = 1;
+      var isUploading = false;
+      var cachedConfig = null;
+      var configPromise = null;
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return "0 B";
+        var units = ["B", "KB", "MB", "GB"];
+        var i = Math.floor(Math.log(bytes) / Math.log(1024));
+        if (i >= units.length) i = units.length - 1;
+        var val = bytes / Math.pow(1024, i);
+        return (i === 0 ? val : val.toFixed(1)) + " " + units[i];
+      }
+
+      function getFileKind(name, mime) {
+        var lower = String(name || "").toLowerCase();
+        var m = String(mime || "").toLowerCase();
+        if (m.indexOf("image/") === 0 || /\.(jpg|jpeg|png|gif|webp|bmp|heic)$/i.test(lower)) {
+          return { label: "ẢNH", cls: "" };
+        }
+        if (m.indexOf("video/") === 0 || /\.(mp4|mov|avi|mkv|webm|3gp)$/i.test(lower)) {
+          return { label: "VIDEO", cls: "is-video" };
+        }
+        if (m === "application/pdf" || /\.pdf$/i.test(lower)) {
+          return { label: "PDF", cls: "is-pdf" };
+        }
+        return { label: "TỆP", cls: "" };
+      }
+
+      function setBanner(type, text, showSpinner) {
+        var banner = el("statusBanner");
+        if (!text) {
+          banner.className = "status-banner";
+          banner.innerHTML = "";
+          return;
+        }
+        banner.className = "status-banner visible " + (type || "info");
+        banner.innerHTML = "";
+        if (showSpinner) {
+          var sp = document.createElement("span");
+          sp.className = type === "info" ? "spinner-dark" : "spinner";
+          banner.appendChild(sp);
+        }
+        var span = document.createElement("span");
+        span.textContent = text;
+        banner.appendChild(span);
+      }
+
+      function revokeItemUrl(item) {
+        if (item && item.previewUrl) {
+          try { URL.revokeObjectURL(item.previewUrl); } catch (e) {}
+          item.previewUrl = null;
+        }
+      }
+
+      function getPendingOrErrorItems() {
+        var list = [];
+        for (var i = 0; i < queue.length; i++) {
+          if (queue[i].status !== "done") list.push(queue[i]);
+        }
+        return list;
+      }
+
+      function updateSummaryUI() {
+        var total = queue.length;
+        var toolbar = el("batchToolbar");
+        var btnSubmit = el("btnSubmit");
+        var btnClear = el("btnClearAll");
+        var btnAdd = el("btnAddMore");
+        var dropzone = el("dropzone");
+
+        if (total === 0) {
+          toolbar.className = "batch-toolbar";
+          btnSubmit.disabled = true;
+          btnSubmit.innerHTML = "<span>Gửi tệp lên hồ sơ</span>";
+          dropzone.className = isUploading ? "dropzone is-disabled" : "dropzone";
+          return;
+        }
+
+        toolbar.className = "batch-toolbar visible";
+        dropzone.className = isUploading ? "dropzone is-disabled" : "dropzone";
+        btnClear.disabled = isUploading;
+        btnAdd.disabled = isUploading;
+
+        var totalBytes = 0;
+        var loadedBytes = 0;
+        var doneCount = 0;
+        var pendingCount = 0;
+
+        for (var i = 0; i < queue.length; i++) {
+          var it = queue[i];
+          var sz = it.file.size || 1;
+          totalBytes += sz;
+          loadedBytes += Math.round(sz * (it.pct / 100));
+          if (it.status === "done") {
+            doneCount++;
+          } else {
+            pendingCount++;
+          }
+        }
+
+        var totalPct = totalBytes > 0 ? Math.min(100, Math.round((loadedBytes / totalBytes) * 100)) : 0;
+        el("batchStats").textContent = isUploading
+          ? (total + " tệp • Đã gửi " + formatBytes(loadedBytes) + " / " + formatBytes(totalBytes) + " (" + totalPct + "%)")
+          : (total + " tệp (" + formatBytes(totalBytes) + ") • Đã xong " + doneCount + "/" + total + " (" + totalPct + "%)");
+
+        var fill = el("globalProgressFill");
+        fill.style.width = totalPct + "%";
+        fill.className = "global-progress-fill" +
+          (isUploading ? " is-active" : (doneCount === total && total > 0 ? " is-done" : ""));
+
+        if (isUploading) {
+          btnSubmit.disabled = true;
+          btnSubmit.innerHTML = '<span class="spinner"></span><span>Đang tải lên (' + doneCount + "/" + total + ")...</span>";
+        } else if (pendingCount === 0) {
+          btnSubmit.disabled = true;
+          btnSubmit.innerHTML = "<span>Đã gửi toàn bộ tệp</span>";
+        } else {
+          btnSubmit.disabled = false;
+          btnSubmit.innerHTML = "<span>Gửi " + pendingCount + " tệp lên hồ sơ</span>";
+        }
+      }
+
+      function updateItemRowUI(item) {
+        var row = document.getElementById("qrow-" + item.id);
+        if (!row) return;
+        row.className = "queue-item" +
+          (item.status === "uploading" ? " is-uploading" : "") +
+          (item.status === "done" ? " is-done" : "") +
+          (item.status === "error" ? " is-error" : "");
+
+        var stateEl = row.querySelector(".item-state");
+        var fillEl = row.querySelector(".item-fill");
+        var rmBtn = row.querySelector(".btn-remove");
+
+        if (fillEl) fillEl.style.width = item.pct + "%";
+        if (rmBtn) rmBtn.disabled = isUploading || item.status === "uploading";
+
+        if (stateEl) {
+          if (item.status === "done") {
+            stateEl.className = "item-state done";
+            stateEl.textContent = "Hoàn tất";
+          } else if (item.status === "error") {
+            stateEl.className = "item-state err";
+            stateEl.textContent = "Lỗi tải";
+          } else if (item.status === "uploading") {
+            stateEl.className = "item-state uploading";
+            stateEl.textContent = item.pct + "%";
+          } else {
+            stateEl.className = "item-state";
+            stateEl.textContent = "Chờ gửi";
+          }
+        }
+      }
+
+      function renderQueue() {
+        var list = el("queueList");
+        list.innerHTML = "";
+        for (var i = 0; i < queue.length; i++) {
+          (function (item) {
+            var kind = getFileKind(item.file.name, item.file.type);
+            var row = document.createElement("div");
+            row.id = "qrow-" + item.id;
+            row.className = "queue-item";
+
+            var thumb = document.createElement("div");
+            thumb.className = "thumb-box" + (kind.cls ? " " + kind.cls : "");
+            if (item.previewUrl) {
+              var img = document.createElement("img");
+              img.src = item.previewUrl;
+              img.alt = "";
+              thumb.appendChild(img);
+            } else {
+              thumb.textContent = kind.label;
+            }
+
+            var main = document.createElement("div");
+            main.className = "item-main";
+
+            var top = document.createElement("div");
+            top.className = "item-top";
+            var nameEl = document.createElement("div");
+            nameEl.className = "item-name";
+            nameEl.title = item.file.name;
+            nameEl.textContent = item.file.name;
+
+            var stateEl = document.createElement("div");
+            stateEl.className = "item-state";
+            top.appendChild(nameEl);
+            top.appendChild(stateEl);
+
+            var sub = document.createElement("div");
+            sub.className = "item-sub";
+            var sizeEl = document.createElement("span");
+            sizeEl.className = "item-size";
+            sizeEl.textContent = formatBytes(item.file.size);
+
+            var track = document.createElement("div");
+            track.className = "item-track";
+            var fill = document.createElement("div");
+            fill.className = "item-fill";
+            track.appendChild(fill);
+
+            sub.appendChild(sizeEl);
+            sub.appendChild(track);
+            main.appendChild(top);
+            main.appendChild(sub);
+
+            var rmBtn = document.createElement("button");
+            rmBtn.type = "button";
+            rmBtn.className = "btn-remove";
+            rmBtn.title = "Bỏ tệp này";
+            rmBtn.textContent = "×";
+            rmBtn.onclick = function () {
+              if (isUploading) return;
+              removeItem(item.id);
+            };
+
+            row.appendChild(thumb);
+            row.appendChild(main);
+            row.appendChild(rmBtn);
+            list.appendChild(row);
+            updateItemRowUI(item);
+          })(queue[i]);
+        }
+        updateSummaryUI();
+      }
+
+      function removeItem(id) {
+        for (var i = 0; i < queue.length; i++) {
+          if (queue[i].id === id) {
+            revokeItemUrl(queue[i]);
+            queue.splice(i, 1);
+            break;
+          }
+        }
+        renderQueue();
+        if (queue.length === 0) setBanner("", "");
+      }
+
+      function clearQueue() {
+        if (isUploading) return;
+        for (var i = 0; i < queue.length; i++) {
+          revokeItemUrl(queue[i]);
+        }
+        queue = [];
+        renderQueue();
+        setBanner("", "");
+      }
+
+      function addFiles(fileList) {
+        if (isUploading || !fileList || fileList.length === 0) return;
+        var seen = {};
+        for (var i = 0; i < queue.length; i++) {
+          var f0 = queue[i].file;
+          seen[f0.name + "::" + f0.size + "::" + f0.lastModified] = true;
+        }
+        var added = 0;
+        for (var j = 0; j < fileList.length; j++) {
+          var file = fileList[j];
+          var sig = file.name + "::" + file.size + "::" + file.lastModified;
+          if (seen[sig]) continue;
+          seen[sig] = true;
+          var previewUrl = null;
+          if (file.type && file.type.indexOf("image/") === 0 && file.size <= 25 * 1024 * 1024) {
+            try { previewUrl = URL.createObjectURL(file); } catch (e) {}
+          }
+          queue.push({
+            id: nextItemId++,
+            file: file,
+            previewUrl: previewUrl,
+            status: "pending",
+            pct: 0,
+            driveId: null
+          });
+          added++;
+        }
+        if (added > 0) {
+          setBanner("", "");
+          renderQueue();
+        }
+      }
+
+      function fetchUploadConfig(forceRefresh) {
+        if (!forceRefresh && cachedConfig) {
+          return Promise.resolve(cachedConfig);
+        }
+        if (!forceRefresh && configPromise) {
+          return configPromise;
+        }
+        if (forceRefresh) {
+          cachedConfig = null;
+        }
+        configPromise = new Promise(function (resolve, reject) {
+          google.script.run
+            .withSuccessHandler(function (cfg) {
+              configPromise = null;
+              if (!cfg || !cfg.token || !cfg.folderId) {
+                reject(new Error("Thiếu thông tin kết nối thư mục lưu trữ."));
+                return;
+              }
+              cachedConfig = cfg;
+              resolve(cfg);
+            })
+            .withFailureHandler(function (err) {
+              configPromise = null;
+              reject(err || new Error("Không kết nối được hệ thống."));
+            })
+            .getUploadConfig(pageCfg.maHoSo, "NguoiDan", pageCfg.eventId);
+        });
+        return configPromise;
+      }
+
+      function waitMs(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+      }
+
+      function initResumableSession(file, cfg) {
+        var meta = {
+          name: file.name,
+          parents: [cfg.folderId]
+        };
+        if (file.type) meta.mimeType = file.type;
+
+        return fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + cfg.token,
+            "Content-Type": "application/json; charset=UTF-8",
+            "X-Upload-Content-Type": file.type || "application/octet-stream",
+            "X-Upload-Content-Length": String(file.size)
+          },
+          body: JSON.stringify(meta)
+        }).then(function (res) {
+          if (res.status === 401) {
+            var err401 = new Error("UNAUTHORIZED");
+            err401.code = 401;
+            throw err401;
+          }
+          if (!res.ok) {
+            throw new Error("HTTP " + res.status);
+          }
+          var loc = res.headers.get("Location");
+          if (!loc) throw new Error("Missing upload session");
+          return loc;
+        });
+      }
+
+      function putChunk(sessionUrl, blob, rangeHeader) {
+        return new Promise(function (resolve, reject) {
+          var xhr = new XMLHttpRequest();
+          xhr.open("PUT", sessionUrl, true);
+          if (rangeHeader) {
+            xhr.setRequestHeader("Content-Range", rangeHeader);
+          }
+          xhr.onload = function () {
+            resolve({ status: xhr.status, responseText: xhr.responseText });
+          };
+          xhr.onerror = function () {
+            reject(new Error("Network error"));
+          };
+          xhr.send(blob);
+        });
+      }
+
+      function maybeOptimizeImageFile(file) {
+        var chk = el("chkOptimizeImg");
+        if (!chk || !chk.checked || !file) return Promise.resolve(file);
+        var mime = String(file.type || "").toLowerCase();
+        if (!/^image\/(jpeg|jpg|png|webp)$/.test(mime)) return Promise.resolve(file);
+        if (file.size <= 900 * 1024) return Promise.resolve(file);
+
+        return new Promise(function (resolve) {
+          var objUrl = null;
+          var done = function (out) {
+            if (objUrl) {
+              try { URL.revokeObjectURL(objUrl); } catch (e) {}
+            }
+            resolve(out || file);
+          };
+          try {
+            objUrl = URL.createObjectURL(file);
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var w = img.naturalWidth || img.width;
+                var h = img.naturalHeight || img.height;
+                var MAX_DIM = 2048;
+                var scale = (Math.max(w, h) > MAX_DIM) ? (MAX_DIM / Math.max(w, h)) : 1;
+                var tw = Math.max(1, Math.round(w * scale));
+                var th = Math.max(1, Math.round(h * scale));
+                var cv = document.createElement("canvas");
+                cv.width = tw;
+                cv.height = th;
+                var c2d = cv.getContext("2d");
+                c2d.fillStyle = "#ffffff";
+                c2d.fillRect(0, 0, tw, th);
+                c2d.drawImage(img, 0, 0, tw, th);
+                cv.toBlob(function (blob) {
+                  if (!blob || blob.size >= file.size * 0.9) {
+                    done(file);
+                    return;
+                  }
+                  var outName = /\.(png|webp)$/i.test(file.name)
+                    ? file.name.replace(/\.(png|webp)$/i, ".jpg")
+                    : file.name;
+                  try {
+                    var optFile = new File([blob], outName, { type: "image/jpeg", lastModified: file.lastModified });
+                    done(optFile);
+                  } catch (fErr) {
+                    blob.name = outName;
+                    done(blob);
+                  }
+                }, "image/jpeg", 0.86);
+              } catch (cErr) {
+                done(file);
+              }
+            };
+            img.onerror = function () { done(file); };
+            img.src = objUrl;
+          } catch (e) {
+            done(file);
+          }
+        });
+      }
+
+      function uploadSingleFile(item) {
+        var attempt = 0;
+
+        function runAttempt(fileToSend, forceTokenRefresh) {
+          return fetchUploadConfig(forceTokenRefresh).then(function (cfg) {
+            return initResumableSession(fileToSend, cfg);
+          }).then(function (sessionUrl) {
+            if (fileToSend.size === 0) {
+              return putChunk(sessionUrl, fileToSend, null).then(function (res) {
+                if (res.status !== 200 && res.status !== 201) {
+                  throw new Error("HTTP " + res.status);
+                }
+                var data = JSON.parse(res.responseText);
+                return { id: data.id, name: data.name || fileToSend.name };
+              });
+            }
+
+            var offset = 0;
+            function sendNextChunk() {
+              var end = Math.min(offset + CHUNK_SIZE, fileToSend.size);
+              var chunk = fileToSend.slice(offset, end);
+              var rangeHeader = "bytes " + offset + "-" + (end - 1) + "/" + fileToSend.size;
+
+              var chunkRetry = 0;
+              function tryChunk() {
+                return putChunk(sessionUrl, chunk, rangeHeader).then(function (res) {
+                  if (res.status === 308) {
+                    offset = end;
+                    item.pct = Math.min(99, Math.round((offset / fileToSend.size) * 100));
+                    updateItemRowUI(item);
+                    updateSummaryUI();
+                    return sendNextChunk();
+                  }
+                  if (res.status === 200 || res.status === 201) {
+                    item.pct = 100;
+                    updateItemRowUI(item);
+                    updateSummaryUI();
+                    var data = JSON.parse(res.responseText);
+                    return { id: data.id, name: data.name || fileToSend.name };
+                  }
+                  if (res.status >= 500 || res.status === 429) {
+                    throw new Error("RETRYABLE_" + res.status);
+                  }
+                  throw new Error("HTTP " + res.status);
+                }).catch(function (err) {
+                  chunkRetry++;
+                  if (chunkRetry <= MAX_RETRIES) {
+                    return waitMs(chunkRetry * 800).then(tryChunk);
+                  }
+                  throw err;
+                });
+              }
+
+              return tryChunk();
+            }
+
+            return sendNextChunk();
+          }).catch(function (err) {
+            attempt++;
+            if (err && err.code === 401 && attempt <= MAX_RETRIES) {
+              return runAttempt(fileToSend, true);
+            }
+            if (attempt <= MAX_RETRIES) {
+              return waitMs(attempt === 1 ? 600 : 1500).then(function () {
+                return runAttempt(fileToSend, false);
+              });
+            }
+            throw err;
+          });
+        }
+
+        item.status = "uploading";
+        item.pct = 0;
+        updateItemRowUI(item);
+        return maybeOptimizeImageFile(item.file)
+          .then(function (preparedFile) {
+            return runAttempt(preparedFile, false);
+          })
+          .then(function (result) {
+            item.status = "done";
+            item.pct = 100;
+            item.driveId = result.id;
+            updateItemRowUI(item);
+            updateSummaryUI();
+            return result;
+          })
+          .catch(function (err) {
+            item.status = "error";
+            updateItemRowUI(item);
+            updateSummaryUI();
+            throw err;
+          });
+      }
+
+      function finalizeBatchSequentially(uploadedRecords) {
+        if (!uploadedRecords || uploadedRecords.length === 0) {
+          return Promise.resolve({ ok: true, count: 0 });
+        }
+        var chunks = [];
+        for (var i = 0; i < uploadedRecords.length; i += FINALIZE_BATCH) {
+          chunks.push(uploadedRecords.slice(i, i + FINALIZE_BATCH));
+        }
+
+        var idx = 0;
+        function nextBatch() {
+          if (idx >= chunks.length) {
+            return Promise.resolve({ ok: true, count: uploadedRecords.length });
+          }
+          var batch = chunks[idx];
+          var isLast = (idx === chunks.length - 1);
+          idx++;
+          return new Promise(function (resolve, reject) {
+            google.script.run
+              .withSuccessHandler(function () { resolve(); })
+              .withFailureHandler(function (err) { reject(err); })
+              .finalizeDanUploads(pageCfg.maHoSo, batch, pageCfg.eventId, !isLast, uploadedRecords.length);
+          }).then(nextBatch);
+        }
+        return nextBatch();
+      }
+
+      function startUpload() {
+        var targets = getPendingOrErrorItems();
+        if (isUploading || targets.length === 0) return;
+
+        isUploading = true;
+        updateSummaryUI();
+        setBanner("info", "Đang tải lên hệ thống...", true);
+
+        var uploadedRecords = [];
+        var failedCount = 0;
+        var cursor = 0;
+
+        function worker() {
+          if (cursor >= targets.length) return Promise.resolve();
+          var item = targets[cursor++];
+          return uploadSingleFile(item)
+            .then(function (res) {
+              uploadedRecords.push(res);
+            })
+            .catch(function () {
+              failedCount++;
+            })
+            .then(worker);
+        }
+
+        fetchUploadConfig(false)
+          .then(function () {
+            var poolSize = Math.min(CONCURRENCY, targets.length);
+            var workers = [];
+            for (var w = 0; w < poolSize; w++) {
+              workers.push(worker());
+            }
+            return Promise.all(workers);
+          })
+          .then(function () {
+            if (uploadedRecords.length === 0) {
+              throw new Error("NO_FILES_UPLOADED");
+            }
+            setBanner("info", "Đang hoàn tất lưu hồ sơ...", true);
+            return finalizeBatchSequentially(uploadedRecords);
+          })
+          .then(function () {
+            isUploading = false;
+            updateSummaryUI();
+            loadSubmittedFiles();
+            if (failedCount > 0) {
+              setBanner("warn", "Đã tải lên " + uploadedRecords.length + " tệp, còn " + failedCount + " tệp chưa gửi được. Nhấn gửi lại để tiếp tục.", false);
+            } else {
+              setBanner("success", "Đã tải lên thành công " + uploadedRecords.length + " tệp.", false);
+            }
+          })
+          .catch(function () {
+            isUploading = false;
+            updateSummaryUI();
+            if (uploadedRecords.length > 0) {
+              loadSubmittedFiles();
+            }
+            setBanner("error", "Không thể hoàn tất tải lên. Vui lòng kiểm tra kết nối và thử lại.", false);
+          });
+      }
+
+      function renderSubmittedList(files) {
+        var container = el("submittedContainer");
+        var countLabel = el("submittedCount");
+        if (!files || files.length === 0) {
+          countLabel.textContent = "0 tệp";
+          container.innerHTML = '<div class="empty-state">Chưa có tệp nào được lưu trong hồ sơ này.</div>';
+          return;
+        }
+        countLabel.textContent = files.length + " tệp";
+        var wrap = document.createElement("div");
+        wrap.className = "submitted-list";
+
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          var row = document.createElement("div");
+          row.className = "submitted-item";
+
+          var left = document.createElement("div");
+          left.className = "submitted-left";
+
+          var tag = document.createElement("span");
+          tag.className = "submitted-tag";
+          tag.textContent = f.isVideo ? "VIDEO" : (f.isImage ? "ẢNH" : "TỆP");
+
+          var name = document.createElement("span");
+          name.className = "submitted-name";
+          name.title = f.name;
+          name.textContent = f.name;
+
+          var sz = document.createElement("span");
+          sz.className = "submitted-size";
+          sz.textContent = formatBytes(f.size);
+
+          left.appendChild(tag);
+          left.appendChild(name);
+          row.appendChild(left);
+          row.appendChild(sz);
+          wrap.appendChild(row);
+        }
+
+        container.innerHTML = "";
+        container.appendChild(wrap);
+      }
+
+      function loadSubmittedFiles() {
+        if (!pageCfg || !pageCfg.ok) return;
+        google.script.run
+          .withSuccessHandler(function (files) {
+            renderSubmittedList(files || []);
+          })
+          .withFailureHandler(function () {
+            el("submittedCount").textContent = "Không tải được";
+            el("submittedContainer").innerHTML = '<div class="empty-state">Không thể kiểm tra danh sách tệp hiện tại.</div>';
+          })
+          .getPublicUploadedFileList(pageCfg.maHoSo, pageCfg.eventId);
+      }
+
+      function bindEvents() {
+        var dropzone = el("dropzone");
+        var fileInput = el("fileInput");
+
+        dropzone.addEventListener("click", function () {
+          if (!isUploading) fileInput.click();
+        });
+        dropzone.addEventListener("keydown", function (e) {
+          if ((e.key === "Enter" || e.key === " ") && !isUploading) {
+            e.preventDefault();
+            fileInput.click();
+          }
+        });
+        dropzone.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          if (!isUploading) dropzone.classList.add("drag-over");
+        });
+        dropzone.addEventListener("dragleave", function () {
+          dropzone.classList.remove("drag-over");
+        });
+        dropzone.addEventListener("drop", function (e) {
+          e.preventDefault();
+          dropzone.classList.remove("drag-over");
+          if (!isUploading && e.dataTransfer && e.dataTransfer.files) {
+            addFiles(e.dataTransfer.files);
+          }
+        });
+
+        fileInput.addEventListener("change", function () {
+          if (fileInput.files && fileInput.files.length > 0) {
+            addFiles(fileInput.files);
+            fileInput.value = "";
+          }
+        });
+
+        el("btnAddMore").addEventListener("click", function () {
+          if (!isUploading) fileInput.click();
+        });
+        el("btnClearAll").addEventListener("click", clearQueue);
+        el("btnSubmit").addEventListener("click", startUpload);
+      }
+
+      function init() {
+        var raw = el("initCfgHolder").getAttribute("data-cfg") || "{}";
+        try {
+          pageCfg = JSON.parse(raw);
+        } catch (e) {
+          pageCfg = { ok: false, error: "Dữ liệu khởi tạo không hợp lệ." };
+        }
+
+        if (!pageCfg || !pageCfg.ok) {
+          el("errorView").style.display = "block";
+          el("errorViewMsg").textContent = (pageCfg && pageCfg.error) ? pageCfg.error : "Đường dẫn không hợp lệ hoặc hồ sơ không tồn tại.";
+          return;
+        }
+
+        if (pageCfg.donViTiepNhan || pageCfg.donViChuQuan) {
+          var unitEl = el("brandUnitName");
+          if (unitEl) {
+            unitEl.textContent = (pageCfg.donViTiepNhan && pageCfg.donViChuQuan)
+              ? (pageCfg.donViTiepNhan + " • " + pageCfg.donViChuQuan)
+              : (pageCfg.donViTiepNhan || pageCfg.donViChuQuan);
+          }
+        }
+        el("metaMa").textContent = pageCfg.maHoSo || "--";
+        el("metaEvent").textContent = pageCfg.eventName || "Kênh chung Chi Đoàn 04";
+        el("metaTime").textContent = pageCfg.thoiGian || "--";
+        el("metaStatus").textContent = pageCfg.trangThai || "Chờ xử lý";
+        el("appView").style.display = "block";
+
+        bindEvents();
+        window.addEventListener("beforeunload", function (e) {
+          if (isUploading) {
+            e.preventDefault();
+            e.returnValue = "";
+          }
+        });
+        if (Array.isArray(pageCfg.uploadedFiles)) {
+          renderSubmittedList(pageCfg.uploadedFiles);
+        } else {
+          loadSubmittedFiles();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xem Tài liệu Hồ sơ - Chi Đoàn ĐBDC Số IV</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f1f2f4;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    .gov-header {
+      background: #1b365d;
+      color: #ffffff;
+      border-bottom: 1px solid #10223b;
+    }
+    .gov-header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gov-logo {
+      width: 38px;
+      height: 38px;
+      background: #ffffff;
+      border-radius: 2px;
+      padding: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .gov-unit {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #dbeafe;
+    }
+    .gov-title {
+      margin: 1px 0 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .shell {
+      max-width: 1040px;
+      margin: 16px auto 32px;
+      padding: 0 14px;
+    }
+    .doc-card {
+      background: #ffffff;
+      border: 1px solid #c8cdd5;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .doc-toolbar {
+      padding: 10px 14px;
+      background: #f5f6f8;
+      border-bottom: 1px solid #c8cdd5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .doc-meta-left {
+      min-width: 0;
+    }
+    .doc-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      word-break: break-word;
+    }
+    .doc-sub {
+      font-size: 12px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+    .doc-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #adb5bf;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #1f2937;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #eef2f6; border-color: #1b365d; color: #1b365d; }
+    .btn-primary {
+      background: #1b365d;
+      border-color: #142947;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #142947; color: #ffffff; }
+
+    .viewer-stage {
+      min-height: 460px;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: auto;
+      padding: 16px;
+    }
+    .viewer-stage.is-pdf {
+      padding: 0;
+      height: 78vh;
+      min-height: 520px;
+      background: #525659;
+    }
+    .viewer-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #ffffff;
+    }
+    .viewer-stage img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      transform-origin: center center;
+    }
+    .viewer-stage video {
+      max-width: 100%;
+      max-height: 76vh;
+      background: #000000;
+      outline: none;
+    }
+    .text-preview {
+      width: 100%;
+      max-width: 860px;
+      max-height: 72vh;
+      overflow: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 16px 20px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .loading-box, .error-box, .binary-box {
+      background: #ffffff;
+      border: 1px solid #c8cdd5;
+      border-radius: 2px;
+      padding: 28px 24px;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+    }
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #cbd5e1;
+      border-top-color: #1b365d;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .prog-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: #1b365d;
+    }
+  </style>
+</head>
+<body>
+  <div id="initDocHolder" data-doc="<?!= encodeURIComponent(typeof initialDocJson !== 'undefined' ? initialDocJson : '{}') ?>" style="display:none;"></div>
+
+  <header class="gov-header">
+    <div class="gov-header-inner">
+      <div class="brand-left">
+        <img class="gov-logo" src="https://cdn.haitrieu.com/wp-content/uploads/2021/11/Logo-Doan-Thanh-NIen-Cong-San-Ho-Chi-Minh-1.png" alt="Huy hiệu Đoàn" />
+        <div>
+          <div class="gov-unit">Đoàn TNCS Hồ Chí Minh Phường Ba Đình</div>
+          <h1 class="gov-title">Cổng Xem Tài liệu Hồ sơ Trực tuyến – Chi Đoàn ĐBDC Số IV</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="errorView" style="display:none;" class="doc-card">
+      <div style="padding:30px 20px; text-align:center;">
+        <h2 style="margin:0 0 8px; font-size:17px; color:#991b1b;">Không thể mở tài liệu</h2>
+        <p id="errorViewMsg" style="margin:0; font-size:13.5px; color:#4b5563;">Liên kết không hợp lệ hoặc tài liệu không tồn tại.</p>
+      </div>
+    </div>
+
+    <section id="appView" class="doc-card" style="display:none;">
+      <div class="doc-toolbar">
+        <div class="doc-meta-left">
+          <div id="docName" class="doc-name">--</div>
+          <div id="docSub" class="doc-sub">--</div>
+        </div>
+        <div class="doc-actions">
+          <span id="imgControls" style="display:none; align-items:center; gap:5px;">
+            <button type="button" class="btn" onclick="zoomImg(0.2)">Phóng to +</button>
+            <button type="button" class="btn" onclick="zoomImg(-0.2)">Thu nhỏ -</button>
+            <button type="button" class="btn" onclick="rotateImg()">Xoay 90°</button>
+          </span>
+          <a id="btnDownload" class="btn btn-primary" href="#" style="display:none;">Tải tài liệu về máy</a>
+        </div>
+      </div>
+
+      <div id="viewerStage" class="viewer-stage">
+        <div class="loading-box">
+          <div><span class="spinner"></span><strong id="loadMsg">Đang tải nội dung tài liệu...</strong></div>
+          <div class="prog-track"><div id="loadFill" class="prog-fill"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var docMeta = {};
+      var imgScale = 1;
+      var imgDeg = 0;
+
+      function el(id) { return document.getElementById(id); }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return "0 KB";
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + " MB";
+        return Math.max(1, Math.round(bytes / 1024)) + " KB";
+      }
+
+      window.zoomImg = function (delta) {
+        var img = el("previewImg");
+        if (!img) return;
+        imgScale = Math.max(0.3, Math.min(4, Math.round((imgScale + delta) * 100) / 100));
+        img.style.transform = "scale(" + imgScale + ") rotate(" + imgDeg + "deg)";
+      };
+
+      window.rotateImg = function () {
+        var img = el("previewImg");
+        if (!img) return;
+        imgDeg = (imgDeg + 90) % 360;
+        img.style.transform = "scale(" + imgScale + ") rotate(" + imgDeg + "deg)";
+      };
+
+      function base64ToUint8(b64) {
+        var bin = atob(b64);
+        var len = bin.length;
+        var out = new Uint8Array(len);
+        for (var i = 0; i < len; i++) {
+          out[i] = bin.charCodeAt(i);
+        }
+        return out;
+      }
+
+      function renderLoadedBlob(blob) {
+        var stage = el("viewerStage");
+        var blobUrl = URL.createObjectURL(blob);
+
+        var dl = el("btnDownload");
+        if (dl) {
+          dl.href = blobUrl;
+          dl.download = docMeta.name || "tai_lieu";
+          dl.style.display = "inline-flex";
+        }
+
+        if (docMeta.isImage) {
+          el("imgControls").style.display = "inline-flex";
+          stage.innerHTML = '<img id="previewImg" src="' + blobUrl + '" alt="Tài liệu ảnh" />';
+          return;
+        }
+
+        if (docMeta.isPdf) {
+          stage.classList.add("is-pdf");
+          stage.innerHTML = '<iframe src="' + blobUrl + '#view=FitH" title="Trình xem PDF"></iframe>';
+          return;
+        }
+
+        if (docMeta.isVideo) {
+          stage.innerHTML = '<video controls playsinline src="' + blobUrl + '"></video>';
+          return;
+        }
+
+        if (docMeta.isText) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            stage.innerHTML = "";
+            var pre = document.createElement("pre");
+            pre.className = "text-preview";
+            pre.textContent = reader.result || "";
+            stage.appendChild(pre);
+          };
+          reader.readAsText(blob, "UTF-8");
+          return;
+        }
+
+        stage.innerHTML =
+          '<div class="binary-box">' +
+            '<div style="font-size:15px; font-weight:700; color:#111827; margin-bottom:6px;">Tài liệu đã sẵn sàng</div>' +
+            '<p style="font-size:13px; color:#4b5563; margin:0 0 14px;">Định dạng này không xem trực tiếp trên trình duyệt. Vui lòng bấm nút bên dưới để tải tệp về thiết bị.</p>' +
+            '<a class="btn btn-primary" href="' + blobUrl + '" download="' + (docMeta.name || "tai_lieu").replace(/"/g, "") + '">Tải tài liệu về máy</a>' +
+          '</div>';
+      }
+
+      async function fetchDocumentBytes() {
+        var stage = el("viewerStage");
+        var total = docMeta.sizeBytes || 0;
+        var CHUNK = 6 * 1024 * 1024;
+        var parts = [];
+        var offset = 0;
+
+        try {
+          while (true) {
+            var res = await new Promise(function (resolve, reject) {
+              google.script.run
+                .withSuccessHandler(resolve)
+                .withFailureHandler(reject)
+                .getPublicDocumentChunk(docMeta.fileId, docMeta.token, offset, CHUNK);
+            });
+            if (!res || !res.ok || !res.base64) {
+              throw new Error((res && res.error) ? res.error : "Không đọc được nội dung tài liệu.");
+            }
+            parts.push(base64ToUint8(res.base64));
+            total = res.totalBytes || total;
+            offset = res.nextOffset || (offset + CHUNK);
+
+            var pct = total > 0 ? Math.min(100, Math.round((offset / total) * 100)) : 100;
+            if (el("loadFill")) el("loadFill").style.width = pct + "%";
+            if (el("loadMsg")) el("loadMsg").textContent = "Đang tải tài liệu (" + pct + "%)...";
+
+            if (offset >= total) break;
+          }
+
+          var blob = new Blob(parts, { type: docMeta.mimeType || "application/octet-stream" });
+          renderLoadedBlob(blob);
+        } catch (err) {
+          stage.innerHTML =
+            '<div class="error-box">' +
+              '<div style="font-weight:700; color:#991b1b; margin-bottom:6px;">Không tải được nội dung tài liệu</div>' +
+              '<div style="font-size:13px; color:#4b5563;">' + String((err && err.message) ? err.message : err) + '</div>' +
+            '</div>';
+        }
+      }
+
+      function init() {
+        try {
+          var raw = decodeURIComponent(el("initDocHolder").getAttribute("data-doc") || "{}");
+          docMeta = JSON.parse(raw);
+        } catch (e) {
+          docMeta = { ok: false, error: "Dữ liệu liên kết không hợp lệ." };
+        }
+
+        if (!docMeta || !docMeta.ok) {
+          el("errorView").style.display = "block";
+          el("errorViewMsg").textContent = (docMeta && docMeta.error) ? docMeta.error : "Liên kết xem tài liệu không hợp lệ hoặc đã hết hạn.";
+          return;
+        }
+
+        el("docName").textContent = docMeta.name || "Tài liệu đính kèm";
+        el("docSub").textContent = (docMeta.mimeType || "Tệp tin") + " • Dung lượng: " + formatBytes(docMeta.sizeBytes);
+        el("appView").style.display = "block";
+        fetchDocumentBytes();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

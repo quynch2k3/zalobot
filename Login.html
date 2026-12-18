@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập &amp; Đăng ký - Chi Đoàn 04 Ba Đình</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f1f2f4;
+      color: #1f2937;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      background: #1b365d;
+      color: #ffffff;
+      border-bottom: 1px solid #10223b;
+      padding: 11px 20px;
+    }
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 2px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .top-unit {
+      font-size: 11.5px;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0;
+    }
+    .top-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 1px 0 0;
+    }
+
+    .auth-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid #c8cdd5;
+      border-top: 3px solid #1b365d;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid #d1d5db;
+      background: #f5f6f8;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 11px 10px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #4b5563;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      color: #1b365d;
+      background: #ffffff;
+      border-bottom-color: #1b365d;
+      font-weight: 700;
+    }
+
+    .auth-body {
+      padding: 22px 24px 24px;
+    }
+    .auth-heading {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .auth-sub {
+      margin: 0 0 18px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .field label span { color: #dc2626; }
+    .input-wrap {
+      position: relative;
+    }
+    .txt-input {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      border: 1px solid #aeb9c7;
+      border-radius: 2px;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .txt-input:focus {
+      border-color: #004080;
+      box-shadow: 0 0 0 2px rgba(0, 64, 128, 0.12);
+    }
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #004080;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .check-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 1px solid #cfd7e3;
+      border-radius: 2px;
+      background: #f5f7fa;
+      font-size: 12.5px;
+      color: #334155;
+      cursor: pointer;
+    }
+    .check-box input {
+      width: 16px;
+      height: 16px;
+      accent-color: #004080;
+      cursor: pointer;
+    }
+
+    .msg-box {
+      display: none;
+      padding: 9px 11px;
+      border-radius: 2px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .msg-box.err {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #e6a2a2;
+      color: #991b1b;
+    }
+    .msg-box.ok {
+      display: block;
+      background: #eef9ee;
+      border: 1px solid #9ed99e;
+      color: #1f6b24;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #1b365d;
+      border: 1px solid #142947;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: #142947; }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .auth-footer {
+      text-align: center;
+      padding: 12px 16px 20px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div id="initUrlHolder" data-url="<?!= encodeURIComponent(webAppUrl || '') ?>" style="display:none;"></div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <img class="top-logo" src="https://cdn.haitrieu.com/wp-content/uploads/2021/11/Logo-Doan-Thanh-NIen-Cong-San-Ho-Chi-Minh-1.png" alt="Logo Đoàn" />
+      <div>
+        <p class="top-unit">Đoàn TNCS Hồ Chí Minh Phường Ba Đình</p>
+        <p class="top-title">Hệ thống Tiếp nhận &amp; Xử lý Hồ sơ – Chi Đoàn ĐBDC Số IV</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-tabs">
+        <button id="tabBtnLogin" type="button" class="auth-tab active" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button id="tabBtnReg" type="button" class="auth-tab" onclick="switchAuthTab('register')">Đăng ký tài khoản</button>
+      </div>
+
+      <!-- FORM ĐĂNG NHẬP -->
+      <div id="paneLogin" class="auth-body">
+        <h1 class="auth-heading">Đăng nhập hệ thống</h1>
+        <p class="auth-sub">Sử dụng tài khoản cán bộ hoặc quản trị viên để truy cập trang quản lý.</p>
+
+        <div class="field">
+          <label for="l-user">Tên đăng nhập <span>*</span></label>
+          <input id="l-user" type="text" class="txt-input" placeholder="Nhập tên đăng nhập" autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="l-pass">Mật khẩu <span>*</span></label>
+          <div class="input-wrap">
+            <input id="l-pass" type="password" class="txt-input" placeholder="Nhập mật khẩu" autocomplete="current-password" />
+            <button type="button" class="eye-btn" onclick="togglePassField('l-pass', this)">Hiện</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check-box">
+            <input id="l-verify" type="checkbox" checked />
+            <span>Xác nhận đăng nhập hệ thống Chi Đoàn 04</span>
+          </label>
+        </div>
+
+        <div id="l-msg" class="msg-box"></div>
+        <button id="btnLogin" type="button" class="submit-btn" onclick="doLogin()">Đăng nhập</button>
+        <a id="btnEnterPortal" class="submit-btn" target="_top" href="#" style="display:none; text-align:center; text-decoration:none; margin-top:8px;">Vào Trang Quản trị &rarr;</a>
+      </div>
+
+      <!-- FORM ĐĂNG KÝ -->
+      <div id="paneRegister" class="auth-body" style="display:none;">
+        <h1 class="auth-heading">Đăng ký tài khoản cán bộ</h1>
+        <p class="auth-sub">Tạo tài khoản mới. Sau khi đăng ký, Quản trị viên sẽ phê duyệt để kích hoạt.</p>
+
+        <div class="field">
+          <label for="r-fullname">Họ và tên <span>*</span></label>
+          <input id="r-fullname" type="text" class="txt-input" placeholder="VD: Nguyễn Văn A" />
+        </div>
+
+        <div class="field">
+          <label for="r-user">Tên đăng nhập <span>*</span></label>
+          <input id="r-user" type="text" class="txt-input" placeholder="3–30 ký tự (chữ thường, số, ., _)" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="r-pass">Mật khẩu (tối thiểu 6 ký tự) <span>*</span></label>
+          <div class="input-wrap">
+            <input id="r-pass" type="password" class="txt-input" placeholder="Nhập mật khẩu" autocomplete="new-password" />
+            <button type="button" class="eye-btn" onclick="togglePassField('r-pass', this)">Hiện</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="r-pass2">Nhập lại mật khẩu <span>*</span></label>
+          <input id="r-pass2" type="password" class="txt-input" placeholder="Xác nhận lại mật khẩu" autocomplete="new-password" />
+        </div>
+
+        <div class="field">
+          <label for="r-note">Đơn vị / Ghi chú</label>
+          <input id="r-note" type="text" class="txt-input" placeholder="VD: Cán bộ Chi Đoàn 04" />
+        </div>
+
+        <div id="r-msg" class="msg-box"></div>
+        <button id="btnRegister" type="button" class="submit-btn" onclick="doRegister()">Đăng ký tài khoản</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    Chi Đoàn ĐBDC Số IV – Đoàn TNCS Hồ Chí Minh Phường Ba Đình
+  </footer>
+
+  <script>
+    (function () {
+      var holder = document.getElementById("initUrlHolder");
+      var WEB_APP_URL = holder ? decodeURIComponent(holder.getAttribute("data-url") || "") : "";
+
+      function el(id) { return document.getElementById(id); }
+
+      function navigateToAdmin(token, fromUserClick) {
+        var target = WEB_APP_URL + "?page=quan-tri&token=" + encodeURIComponent(token);
+        var enterBtn = el("btnEnterPortal");
+        if (enterBtn) {
+          enterBtn.href = target;
+          enterBtn.style.display = "block";
+        }
+        var hasActivation = Boolean(fromUserClick && navigator.userActivation && navigator.userActivation.isActive);
+        if (hasActivation) {
+          try {
+            window.top.location.href = target;
+            return;
+          } catch (e) {}
+        }
+      }
+
+      window.switchAuthTab = function (tab) {
+        var isLogin = (tab === "login");
+        el("tabBtnLogin").classList.toggle("active", isLogin);
+        el("tabBtnReg").classList.toggle("active", !isLogin);
+        el("paneLogin").style.display = isLogin ? "block" : "none";
+        el("paneRegister").style.display = isLogin ? "none" : "block";
+      };
+
+      window.togglePassField = function (inputId, btn) {
+        var inp = el(inputId);
+        if (!inp) return;
+        if (inp.type === "password") {
+          inp.type = "text";
+          btn.textContent = "Ẩn";
+        } else {
+          inp.type = "password";
+          btn.textContent = "Hiện";
+        }
+      };
+
+      function showMsg(id, type, text) {
+        var box = el(id);
+        if (!box) return;
+        box.className = "msg-box " + (type || "");
+        box.textContent = text || "";
+      }
+
+      window.doLogin = function () {
+        var u = (el("l-user").value || "").trim();
+        var p = el("l-pass").value || "";
+        var okChk = el("l-verify").checked;
+        if (!u) { showMsg("l-msg", "err", "Vui lòng nhập tên đăng nhập."); return; }
+        if (!p) { showMsg("l-msg", "err", "Vui lòng nhập mật khẩu."); return; }
+        if (!okChk) { showMsg("l-msg", "err", "Vui lòng tích vào ô xác nhận đăng nhập."); return; }
+
+        var btn = el("btnLogin");
+        btn.disabled = true;
+        btn.textContent = "Đang kiểm tra...";
+        showMsg("l-msg", "", "");
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            btn.textContent = "Đăng nhập";
+            if (res && res.ok && res.token) {
+              try {
+                sessionStorage.setItem("cd04_auth", "1");
+                sessionStorage.setItem("cd04_token", res.token);
+                sessionStorage.setItem("cd04_user", JSON.stringify(res.user || {}));
+              } catch (se) {}
+              showMsg("l-msg", "ok", "Đăng nhập thành công! Nếu trang chưa tự chuyển, hãy nhấn nút bên dưới:");
+              el("btnLogin").style.display = "none";
+              navigateToAdmin(res.token, true);
+            } else {
+              showMsg("l-msg", "err", (res && res.error) ? res.error : "Tài khoản hoặc mật khẩu không chính xác.");
+            }
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            btn.textContent = "Đăng nhập";
+            showMsg("l-msg", "err", "Lỗi kết nối: " + ((err && err.message) ? err.message : err));
+          })
+          .loginWithAccount(u, p);
+      };
+
+      window.doRegister = function () {
+        var fullName = (el("r-fullname").value || "").trim();
+        var u = (el("r-user").value || "").trim().toLowerCase();
+        var p1 = el("r-pass").value || "";
+        var p2 = el("r-pass2").value || "";
+        var note = (el("r-note").value || "").trim();
+
+        if (fullName.length < 2) { showMsg("r-msg", "err", "Vui lòng nhập đầy đủ Họ và tên."); return; }
+        if (!/^[a-z0-9_.]{3,30}$/.test(u)) {
+          showMsg("r-msg", "err", "Tên đăng nhập phải từ 3–30 ký tự, chỉ gồm chữ thường, số, dấu chấm (.) hoặc gạch dưới (_).");
+          return;
+        }
+        if (p1.length < 6) { showMsg("r-msg", "err", "Mật khẩu phải có ít nhất 6 ký tự."); return; }
+        if (p1 !== p2) { showMsg("r-msg", "err", "Mật khẩu nhập lại không khớp."); return; }
+
+        var btn = el("btnRegister");
+        btn.disabled = true;
+        btn.textContent = "Đang đăng ký...";
+        showMsg("r-msg", "", "");
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            btn.textContent = "Đăng ký tài khoản";
+            if (res && res.ok) {
+              showMsg("r-msg", "ok", res.message || "Đăng ký thành công! Vui lòng chờ Admin phê duyệt.");
+              el("l-user").value = u;
+              el("r-pass").value = "";
+              el("r-pass2").value = "";
+            } else {
+              showMsg("r-msg", "err", (res && res.error) ? res.error : "Không đăng ký được tài khoản.");
+            }
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            btn.textContent = "Đăng ký tài khoản";
+            showMsg("r-msg", "err", "Lỗi kết nối: " + ((err && err.message) ? err.message : err));
+          })
+          .registerAccount({ username: u, password: p1, fullName: fullName, note: note });
+      };
+
+      el("l-pass").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") window.doLogin();
+      });
+      el("l-user").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") el("l-pass").focus();
+      });
+
+      // Nếu đã có phiên hợp lệ sẵn trong sessionStorage, hiện nút vào nhanh (không tự điều hướng _top ngoài user gesture)
+      try {
+        var existingTok = sessionStorage.getItem("cd04_token");
+        if (existingTok) {
+          google.script.run.withSuccessHandler(function (auth) {
+            if (auth && auth.ok) {
+              var uName = (auth.user && auth.user.fullName) ? auth.user.fullName : "tài khoản";
+              showMsg("l-msg", "ok", "Đã nhận diện phiên đăng nhập [" + uName + "]. Nhấn nút bên dưới để vào Hệ thống:");
+              var enterBtn = el("btnEnterPortal");
+              if (enterBtn) {
+                enterBtn.textContent = "Tiếp tục vào Hệ thống (" + uName + ") →";
+                enterBtn.href = WEB_APP_URL + "?page=quan-tri&token=" + encodeURIComponent(existingTok);
+                enterBtn.style.display = "block";
+              }
+            }
+          }).verifyAdminSessionToken(existingTok);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# ===== BÍ MẬT CỤC BỘ - KHÔNG ĐƯA LÊN GITHUB =====
+# secrets.gs vẫn được clasp push lên Apps Script vì .claspignore cho phép *.gs
+secrets.gs
+secrets.local.gs
+.clasprc.json
+
+# Log / backup / công cụ
+*.log
+*.bak
+*.tmp
+node_modules/
+.DS_Store
+Thumbs.db

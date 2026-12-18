@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu Xác nhận &amp; Ký tên Hồ sơ - Chi Đoàn ĐBDC Số IV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f1f2f4;
+      color: #1f2937;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Thanh đầu trang đơn giản, chuẩn mực cơ quan Đoàn kiểu Classic tối giản */
+    .gov-header {
+      background: #1b365d;
+      color: #ffffff;
+      border-bottom: 1px solid #10223b;
+    }
+    .gov-header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gov-logo {
+      width: 40px;
+      height: 40px;
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .gov-unit {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #dbeafe;
+      line-height: 1.3;
+    }
+    .gov-title {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    /* Tờ văn bản chính (phong cách Phiếu điện tử A4 sạch sẽ, không thẻ AI) */
+    .doc-container {
+      max-width: 860px;
+      margin: 20px auto 44px;
+      padding: 0 14px;
+    }
+    .paper-sheet {
+      background: #ffffff;
+      border: 1px solid #bfc8d4;
+      border-radius: 2px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      padding: 28px 34px 32px;
+    }
+
+    .doc-heading {
+      text-align: center;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .doc-heading-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .doc-heading-main {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+    }
+
+    /* Bảng thông tin hồ sơ kẻ ô mảnh hành chính */
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+    .meta-table th, .meta-table td {
+      border: 1px solid #d1d5db;
+      padding: 7px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .meta-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+      width: 17%;
+      white-space: nowrap;
+    }
+    .meta-table td {
+      color: #0f172a;
+      font-weight: 600;
+      width: 33%;
+      word-break: break-word;
+    }
+
+    .signed-notice {
+      display: none;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 2px;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    /* Phần nội dung điều khoản - trình bày như văn bản chính quy */
+    .section-block {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1b365d;
+      margin: 0 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #c8cdd5;
+      letter-spacing: 0.02em;
+    }
+
+    .terms-document {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      padding: 18px 22px;
+      max-height: 440px;
+      overflow-y: auto;
+      font-size: 14px;
+      color: #1e293b;
+      line-height: 1.72;
+    }
+    .terms-document::-webkit-scrollbar { width: 7px; }
+    .terms-document::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+    .t-sec-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 16px 0 6px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .t-sec-title:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .t-para {
+      margin: 0 0 8px;
+      text-align: justify;
+    }
+    .t-list {
+      margin: 4px 0 10px;
+      padding-left: 20px;
+    }
+    .t-list li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+
+    .agree-row {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .agree-row input {
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      accent-color: #00468c;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .agree-row span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* Tab chuyển kiểu ký dạng đường gạch chân cổ điển */
+    .sign-tabs {
+      display: flex;
+      border-bottom: 1px solid #cbd5e1;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+    .sign-tab-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .sign-tab-btn:hover { color: #0f172a; }
+    .sign-tab-btn.active {
+      color: #1b365d;
+      border-bottom-color: #1b365d;
+      background: #f5f6f8;
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .txt-input {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 2px;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+    .txt-input:focus {
+      border-color: #00468c;
+      box-shadow: 0 0 0 2px rgba(0, 70, 140, 0.14);
+    }
+
+    .sig-box {
+      margin-top: 12px;
+      border: 1px dashed #94a3b8;
+      background: #fcfcfd;
+      padding: 16px 14px;
+      text-align: center;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .sig-preview-hand {
+      color: #1f549b;
+      line-height: 1.15;
+      padding: 4px 8px;
+      word-break: break-word;
+    }
+    .sig-preview-name {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 6px;
+    }
+
+    .pad-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .pad-left, .pad-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ink-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      cursor: pointer;
+      padding: 0;
+    }
+    .ink-btn.active {
+      box-shadow: 0 0 0 2px #00468c;
+    }
+    .canvas-frame {
+      position: relative;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      touch-action: none;
+    }
+    #sigCanvas {
+      display: block;
+      width: 100%;
+      height: 220px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .canvas-frame.is-expanded #sigCanvas {
+      height: 330px;
+    }
+    .canvas-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: #94a3b8;
+      font-size: 13px;
+      font-style: italic;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #94a3b8;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #1e293b;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { background: #f1f5f9; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-submit {
+      background: #00468c;
+      border-color: #00468c;
+      color: #ffffff;
+      padding: 10px 22px;
+      font-size: 14px;
+    }
+    .btn-submit:hover:not(:disabled) {
+      background: #00376e;
+      border-color: #00376e;
+    }
+
+    .submit-footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .err-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 13px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .done-box {
+      display: none;
+      text-align: center;
+      padding: 24px 12px;
+    }
+    .done-preview {
+      margin: 16px auto;
+      max-width: 320px;
+      padding: 14px;
+      border: 1px dashed #94a3b8;
+      background: #fcfcfd;
+    }
+    .err-page {
+      display: none;
+      max-width: 600px;
+      margin: 48px auto;
+      padding: 26px 22px;
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      .paper-sheet { padding: 18px 16px 24px; }
+      .meta-table, .meta-table tbody, .meta-table tr, .meta-table th, .meta-table td {
+        display: block;
+        width: 100%;
+      }
+      .meta-table th { border-bottom: none; padding-bottom: 2px; font-size: 11.5px; }
+      .meta-table td { border-top: none; padding-top: 2px; }
+      .sign-tabs { flex-wrap: wrap; }
+      #sigCanvas { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="initCfgHolder" style="display:none;" data-cfg="<?= initialConfigJson ?>"></div>
+
+  <header class="gov-header">
+    <div class="gov-header-inner">
+      <img class="gov-logo" src="https://cdn.haitrieu.com/wp-content/uploads/2021/11/Logo-Doan-Thanh-NIen-Cong-San-Ho-Chi-Minh-1.png" alt="Logo Đoàn TNCS Hồ Chí Minh" />
+      <div>
+        <div id="brandUnitName" class="gov-unit">Chi Đoàn ĐBDC Số IV – Đoàn TNCS Hồ Chí Minh Phường Ba Đình</div>
+        <h1 class="gov-title">Cổng Xác nhận Văn bản &amp; Ký tên Trực tuyến</h1>
+      </div>
+    </div>
+  </header>
+
+  <div id="errorView" class="err-page">
+    <h2 style="margin:0 0 8px; color:#b91c1c; font-size:17px;">Không mở được phiếu xác nhận hồ sơ</h2>
+    <p id="errorViewMsg" style="margin:0; color:#475569; font-size:14px;">Đường dẫn không hợp lệ hoặc hồ sơ không tồn tại.</p>
+  </div>
+
+  <main id="appView" class="doc-container" style="display:none;">
+    <article class="paper-sheet">
+      <div class="doc-heading">
+        <div class="doc-heading-sub">Hồ sơ tiếp nhận điện tử</div>
+        <h2 class="doc-heading-main">Phiếu Xác nhận Lưu ý / Điều khoản &amp; Ký tên Công dân</h2>
+      </div>
+
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <th>Mã hồ sơ</th>
+            <td id="metaMa">--</td>
+            <th>Người nộp</th>
+            <td id="metaSigner">--</td>
+          </tr>
+          <tr>
+            <th>Nội dung / Sự kiện</th>
+            <td id="metaEvent">--</td>
+            <th>Trạng thái</th>
+            <td id="metaStatus">--</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div id="alreadySignedBanner" class="signed-notice">
+        <strong>Thông báo:</strong> Hồ sơ này đã được ký xác nhận trước đó (<span id="alreadySignedDesc"></span>). Nếu cần thay đổi, bạn có thể thực hiện ký lại bên dưới.
+      </div>
+
+      <form id="signForm" onsubmit="return false;">
+        <section id="termsCard" class="section-block">
+          <h3 class="section-title">I. Nội dung lưu ý &amp; điều khoản tham gia</h3>
+          <div id="termsContent" class="terms-document"></div>
+          <label class="agree-row" for="chkAgreeTerms">
+            <input id="chkAgreeTerms" type="checkbox" />
+            <span>Tôi xác nhận đã đọc kỹ, hiểu rõ và đồng ý tuân thủ toàn bộ nội dung nêu trên; đồng thời cam kết các thông tin đã kê khai trong hồ sơ là trung thực, chính xác.</span>
+          </label>
+        </section>
+
+        <section class="section-block" style="margin-bottom:0;">
+          <h3 class="section-title">II. Chữ ký xác nhận của người nộp hồ sơ</h3>
+
+          <div class="sign-tabs" role="tablist">
+            <button id="btnModeType" type="button" class="sign-tab-btn active" onclick="switchSignMode('TYPE')">
+              1. Nhập họ tên tạo chữ ký
+            </button>
+            <button id="btnModeDraw" type="button" class="sign-tab-btn" onclick="switchSignMode('DRAW')">
+              2. Bảng trắng tự ký tay trực tiếp
+            </button>
+          </div>
+
+          <div id="paneType">
+            <label class="field-lbl" for="inpTypeName">Họ và tên ký xác nhận *</label>
+            <input id="inpTypeName" type="text" class="txt-input" placeholder="Nhập họ và tên của bạn (VD: Nguyễn Văn A)" />
+            <div class="sig-box">
+              <div style="font-size:11px; color:#64748b; margin-bottom:4px;">Mẫu chữ ký hiển thị trên Giấy tiếp nhận</div>
+              <div id="typePreviewHand" class="sig-preview-hand" style="font-family:'Great Vibes', cursive; font-size:48px;">Chữ ký của bạn</div>
+              <div id="typePreviewPrinted" class="sig-preview-name"></div>
+            </div>
+          </div>
+
+          <div id="paneDraw" style="display:none;">
+            <div class="pad-bar">
+              <div class="pad-left">
+                <span style="font-weight:600; color:#475569;">Màu mực ký:</span>
+                <button type="button" class="ink-btn active" style="background:#1f549b;" title="Mực xanh" onclick="setPenColor('#1f549b', this)"></button>
+                <button type="button" class="ink-btn" style="background:#0f172a;" title="Mực đen" onclick="setPenColor('#0f172a', this)"></button>
+              </div>
+              <div class="pad-right">
+                <button id="btnToggleExpandPad" type="button" class="btn" style="padding:4px 10px; font-size:12px;" onclick="toggleExpandCanvasPad()">Phóng to khung</button>
+                <button type="button" class="btn" style="padding:4px 10px; font-size:12px;" onclick="undoCanvasStroke()">Hoàn tác nét</button>
+                <button type="button" class="btn" style="padding:4px 10px; font-size:12px; color:#b91c1c;" onclick="clearCanvasPad()">Xóa ký lại</button>
+              </div>
+            </div>
+            <div id="canvasFrame" class="canvas-frame">
+              <canvas id="sigCanvas"></canvas>
+              <div id="padPlaceholder" class="canvas-hint">Ký tay trực tiếp vào khung trắng này bằng ngón tay hoặc chuột</div>
+            </div>
+            <div style="margin-top:12px;">
+              <label class="field-lbl" for="inpDrawPrintedName">Họ và tên ghi rõ bên dưới chữ ký *</label>
+              <input id="inpDrawPrintedName" type="text" class="txt-input" placeholder="VD: Nguyễn Văn A" />
+            </div>
+          </div>
+
+          <div id="formErrBox" class="err-msg"></div>
+
+          <div class="submit-footer">
+            <div style="font-size:12.5px; color:#475569;">Chữ ký sau khi xác nhận sẽ tự động gắn vào văn bản PDF và gửi về Zalo của bạn.</div>
+            <button id="btnSubmitSign" type="button" class="btn btn-submit" onclick="submitSignature()">
+              Hoàn tất ký &amp; Nhận biên nhận PDF
+            </button>
+          </div>
+        </section>
+      </form>
+
+      <section id="doneView" class="done-box">
+        <div style="font-size:34px; color:#15803d; line-height:1;">&#10003;</div>
+        <h3 id="doneTitle" style="margin:8px 0 6px; font-size:18px; color:#15803d;">Đã ký xác nhận thành công</h3>
+        <p id="doneMsg" style="margin:0 auto; max-width:540px; font-size:13.5px; color:#475569;"></p>
+        <div id="donePreviewWrap" class="done-preview"></div>
+        <div id="pdfGenStatus" style="display:none; margin-top:12px; font-size:13px; color:#00468c; font-weight:600;">
+          <span class="spinner" style="border-color:rgba(0,70,140,0.22); border-top-color:#00468c; vertical-align:middle; margin-right:6px;"></span>
+          <span>Đang xuất Giấy tiếp nhận (PDF) và gửi về Zalo của bạn...</span>
+        </div>
+        <div style="margin-top:14px;">
+          <a id="btnDownloadPdf" class="btn btn-submit" href="#" target="_blank" style="display:none;">Mở / Tải Giấy tiếp nhận (PDF)</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var pageCfg = {};
+      var currentMode = "TYPE";
+      var penColor = "#1f549b";
+      var strokes = [];
+      var activeStroke = null;
+      var isDrawing = false;
+      var hasCompletedSign = false;
+      var canvas, ctx;
+
+      function loadSingleSignatureFont(fontName) {
+        var fam = String(fontName || "Great Vibes").trim() || "Great Vibes";
+        var specMap = {
+          "Great Vibes": "Great+Vibes",
+          "WindSong": "WindSong:wght@500",
+          "Alex Brush": "Alex+Brush",
+          "Corinthia": "Corinthia:wght@700",
+          "Allura": "Allura",
+          "Caveat": "Caveat:wght@600;700",
+          "Dancing Script": "Dancing+Script:wght@600;700"
+        };
+        var spec = specMap[fam] || fam.replace(/\s+/g, "+");
+        var l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = "https://fonts.googleapis.com/css2?family=" + spec + "&display=swap";
+        document.head.appendChild(l);
+      }
+
+      window.toggleExpandCanvasPad = function () {
+        var frame = el("canvasFrame");
+        var btn = el("btnToggleExpandPad");
+        if (!frame) return;
+        var expanded = frame.classList.toggle("is-expanded");
+        if (btn) btn.textContent = expanded ? "Thu gọn khung" : "Phóng to khung";
+        setTimeout(function () {
+          if (currentMode === "DRAW") resizeCanvasKeepStrokes();
+        }, 20);
+      };
+
+      function el(id) { return document.getElementById(id); }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Tự động phân tách văn bản điều khoản thô thành đề mục, đoạn văn và gạch đầu dòng dễ đọc
+      function renderStructuredTerms(container, rawText) {
+        var lines = String(rawText || "").split(/\r?\n/);
+        var htmlParts = [];
+        var inList = false;
+
+        var closeList = function () {
+          if (inList) {
+            htmlParts.push("</ul>");
+            inList = false;
+          }
+        };
+
+        var formatInlineLabel = function (escapedLine) {
+          var idx = escapedLine.indexOf(":");
+          if (idx > 0 && idx <= 42) {
+            var left = escapedLine.slice(0, idx);
+            if (!/[.!?]/.test(left)) {
+              return "<strong>" + left + ":</strong>" + escapedLine.slice(idx + 1);
+            }
+          }
+          return escapedLine;
+        };
+
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (!line) {
+            closeList();
+            continue;
+          }
+
+          // Nhận diện tiêu đề mục: "1. ...", "2. ...", "I. ...", "III. ..."
+          var isHeading = /^((?:\d+|[IVX]{1,4})\.\s+\S.+|(?:Mục|Phần|Lưu ý|Điều)\s+\d+\b.*)$/i.test(line) && line.length <= 130;
+          if (isHeading) {
+            closeList();
+            htmlParts.push('<div class="t-sec-title">' + escapeHtml(line) + "</div>");
+            continue;
+          }
+
+          // Nhận diện gạch đầu dòng: "- ...", "• ...", "+ ...", "* ..."
+          var bulletMatch = line.match(/^[-•+*]\s+(.+)$/);
+          if (bulletMatch) {
+            if (!inList) {
+              htmlParts.push('<ul class="t-list">');
+              inList = true;
+            }
+            htmlParts.push("<li>" + formatInlineLabel(escapeHtml(bulletMatch[1].trim())) + "</li>");
+            continue;
+          }
+
+          closeList();
+          htmlParts.push('<p class="t-para">' + formatInlineLabel(escapeHtml(line)) + "</p>");
+        }
+        closeList();
+
+        container.innerHTML = htmlParts.join("") || '<p class="t-para">' + escapeHtml(rawText) + "</p>";
+      }
+
+      function showError(msg) {
+        var box = el("formErrBox");
+        box.textContent = msg;
+        box.style.display = "block";
+      }
+      function hideError() {
+        el("formErrBox").style.display = "none";
+      }
+
+      function computeStrokeDisplay(fullName) {
+        var clean = String(fullName || "").replace(/\s+/g, " ").trim();
+        if (!clean) return "Chữ ký của bạn";
+        if (clean.length <= 14) return clean;
+        var words = clean.split(" ").filter(Boolean);
+        if (words.length >= 3) {
+          return words[0].charAt(0).toUpperCase() + ". " + words[words.length - 1];
+        }
+        return clean;
+      }
+
+      function updateTypePreview() {
+        var val = (el("inpTypeName").value || "").trim();
+        var stroke = computeStrokeDisplay(val);
+        var pvHand = el("typePreviewHand");
+        var pvPrint = el("typePreviewPrinted");
+        var fontName = (pageCfg && pageCfg.signatureFont) ? pageCfg.signatureFont : "Great Vibes";
+        pvHand.style.fontFamily = "'" + fontName + "', cursive";
+        pvHand.textContent = stroke;
+        var len = stroke.length;
+        pvHand.style.fontSize = (len <= 5 ? 54 : (len <= 10 ? 44 : 34)) + "px";
+        pvPrint.textContent = val || "";
+      }
+
+      window.switchSignMode = function (mode) {
+        currentMode = mode === "DRAW" ? "DRAW" : "TYPE";
+        el("btnModeType").classList.toggle("active", currentMode === "TYPE");
+        el("btnModeDraw").classList.toggle("active", currentMode === "DRAW");
+        el("paneType").style.display = currentMode === "TYPE" ? "block" : "none";
+        el("paneDraw").style.display = currentMode === "DRAW" ? "block" : "none";
+        hideError();
+        if (currentMode === "DRAW") {
+          setTimeout(resizeCanvasKeepStrokes, 30);
+        }
+      };
+
+      window.setPenColor = function (color, btn) {
+        penColor = color || "#1f549b";
+        var dots = document.querySelectorAll(".ink-btn");
+        for (var i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+        if (btn) btn.classList.add("active");
+        redrawCanvas();
+      };
+
+      function getCanvasPoint(e) {
+        var rect = canvas.getBoundingClientRect();
+        var clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+        var clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top, t: Date.now() };
+      }
+
+      function redrawCanvas() {
+        if (!canvas || !ctx) return;
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+
+        for (var s = 0; s < strokes.length; s++) {
+          drawSingleStroke(ctx, strokes[s]);
+        }
+        el("padPlaceholder").style.display = strokes.length > 0 ? "none" : "flex";
+      }
+
+      function drawSingleStroke(targetCtx, stroke) {
+        var pts = stroke.points || [];
+        if (pts.length === 0) return;
+        targetCtx.save();
+        targetCtx.lineCap = "round";
+        targetCtx.lineJoin = "round";
+        targetCtx.strokeStyle = stroke.color || penColor;
+        targetCtx.fillStyle = stroke.color || penColor;
+
+        if (pts.length === 1) {
+          targetCtx.beginPath();
+          targetCtx.arc(pts[0].x, pts[0].y, 1.8, 0, Math.PI * 2);
+          targetCtx.fill();
+          targetCtx.restore();
+          return;
+        }
+
+        targetCtx.beginPath();
+        targetCtx.moveTo(pts[0].x, pts[0].y);
+        for (var i = 1; i < pts.length - 1; i++) {
+          var midX = (pts[i].x + pts[i + 1].x) / 2;
+          var midY = (pts[i].y + pts[i + 1].y) / 2;
+          var dx = pts[i].x - pts[i - 1].x;
+          var dy = pts[i].y - pts[i - 1].y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          targetCtx.lineWidth = Math.max(2.1, Math.min(4.2, 3.8 - dist * 0.045));
+          targetCtx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+          targetCtx.stroke();
+          targetCtx.beginPath();
+          targetCtx.moveTo(midX, midY);
+        }
+        var last = pts[pts.length - 1];
+        targetCtx.lineWidth = 2.6;
+        targetCtx.lineTo(last.x, last.y);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      function resizeCanvasKeepStrokes() {
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redrawCanvas();
+      }
+
+      window.clearCanvasPad = function () {
+        strokes = [];
+        activeStroke = null;
+        redrawCanvas();
+      };
+
+      window.undoCanvasStroke = function () {
+        if (strokes.length > 0) {
+          strokes.pop();
+          redrawCanvas();
+        }
+      };
+
+      function exportTrimmedSignaturePng() {
+        if (!canvas || strokes.length === 0) return "";
+        var w = canvas.width;
+        var h = canvas.height;
+        var imgData = ctx.getImageData(0, 0, w, h).data;
+        var minX = w, minY = h, maxX = 0, maxY = 0;
+        var found = false;
+
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            if (imgData[(y * w + x) * 4 + 3] > 12) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+              found = true;
+            }
+          }
+        }
+        if (!found) return "";
+
+        var pad = 16;
+        minX = Math.max(0, minX - pad);
+        minY = Math.max(0, minY - pad);
+        maxX = Math.min(w - 1, maxX + pad);
+        maxY = Math.min(h - 1, maxY + pad);
+
+        var cropW = Math.max(40, maxX - minX + 1);
+        var cropH = Math.max(24, maxY - minY + 1);
+        var out = document.createElement("canvas");
+        out.width = cropW;
+        out.height = cropH;
+        out.getContext("2d").drawImage(canvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
+        return out.toDataURL("image/png");
+      }
+
+      function setupCanvas() {
+        canvas = el("sigCanvas");
+        ctx = canvas.getContext("2d");
+
+        var startDraw = function (e) {
+          e.preventDefault();
+          isDrawing = true;
+          activeStroke = { color: penColor, points: [getCanvasPoint(e)] };
+          strokes.push(activeStroke);
+          redrawCanvas();
+        };
+        var moveDraw = function (e) {
+          if (!isDrawing || !activeStroke) return;
+          e.preventDefault();
+          activeStroke.points.push(getCanvasPoint(e));
+          redrawCanvas();
+        };
+        var endDraw = function (e) {
+          if (!isDrawing) return;
+          if (e) e.preventDefault();
+          isDrawing = false;
+          activeStroke = null;
+        };
+
+        if (window.PointerEvent) {
+          canvas.addEventListener("pointerdown", startDraw);
+          canvas.addEventListener("pointermove", moveDraw);
+          window.addEventListener("pointerup", endDraw);
+          window.addEventListener("pointercancel", endDraw);
+        } else {
+          canvas.addEventListener("mousedown", startDraw);
+          canvas.addEventListener("mousemove", moveDraw);
+          window.addEventListener("mouseup", endDraw);
+          canvas.addEventListener("touchstart", startDraw, { passive: false });
+          canvas.addEventListener("touchmove", moveDraw, { passive: false });
+          window.addEventListener("touchend", endDraw);
+        }
+
+        window.addEventListener("resize", function () {
+          if (currentMode === "DRAW") resizeCanvasKeepStrokes();
+        });
+      }
+
+      window.submitSignature = function () {
+        hideError();
+        if (pageCfg.hasTerms && !el("chkAgreeTerms").checked) {
+          showError("Vui lòng tích chọn xác nhận đã đọc và đồng ý với nội dung nêu trên trước khi ký.");
+          el("chkAgreeTerms").focus();
+          return;
+        }
+
+        var payload = {
+          maHoSo: pageCfg.maHoSo,
+          eventId: pageCfg.eventId,
+          token: pageCfg.token || "",
+          mode: currentMode,
+          agreedTerms: !!el("chkAgreeTerms").checked,
+          signerName: "",
+          drawingDataUrl: ""
+        };
+
+        if (currentMode === "TYPE") {
+          var typed = (el("inpTypeName").value || "").trim();
+          if (!typed || typed.length < 2 || /\d/.test(typed)) {
+            showError("Vui lòng nhập đầy đủ Họ và tên hợp lệ (ít nhất 2 ký tự, không chứa số).");
+            el("inpTypeName").focus();
+            return;
+          }
+          payload.signerName = typed;
+        } else {
+          var dataUrl = exportTrimmedSignaturePng();
+          if (!dataUrl || strokes.length === 0) {
+            showError("Bạn chưa vẽ chữ ký lên bảng trắng.");
+            return;
+          }
+          var printed = (el("inpDrawPrintedName").value || "").trim();
+          if (!printed || printed.length < 2 || /\d/.test(printed)) {
+            showError("Vui lòng nhập Họ và tên ghi rõ bên dưới chữ ký.");
+            el("inpDrawPrintedName").focus();
+            return;
+          }
+          payload.signerName = printed;
+          payload.drawingDataUrl = dataUrl;
+        }
+
+        var btn = el("btnSubmitSign");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Đang lưu chữ ký...';
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            btn.innerHTML = "Hoàn tất ký &amp; Nhận biên nhận PDF";
+            if (!res || !res.ok) {
+              showError((res && res.error) ? res.error : "Không lưu được chữ ký. Vui lòng thử lại.");
+              return;
+            }
+            hasCompletedSign = true;
+            el("signForm").style.display = "none";
+            el("alreadySignedBanner").style.display = "none";
+            el("doneView").style.display = "block";
+            el("doneTitle").textContent = "Đã ghi nhận chữ ký xác nhận thành công";
+            el("doneMsg").textContent =
+              "Chữ ký của [" + res.signerName + "] đã được lưu cho hồ sơ [" + pageCfg.maHoSo + "]. Hệ thống đang hoàn tất Giấy tiếp nhận PDF...";
+
+            var pv = el("donePreviewWrap");
+            if (payload.mode === "DRAW" && payload.drawingDataUrl) {
+              pv.innerHTML =
+                '<img src="' + payload.drawingDataUrl + '" alt="Chữ ký tay" style="max-width:220px; max-height:95px; display:block; margin:0 auto 6px;" />' +
+                '<div class="sig-preview-name">' + escapeHtml(res.signerName) + "</div>";
+            } else {
+              var fontName = (pageCfg && pageCfg.signatureFont) ? pageCfg.signatureFont : "Great Vibes";
+              pv.innerHTML =
+                '<div style="font-family:\'' + fontName + '\', cursive; font-size:44px; color:#1f549b; line-height:1.15;">' + escapeHtml(computeStrokeDisplay(res.signerName)) + "</div>" +
+                '<div class="sig-preview-name">' + escapeHtml(res.signerName) + "</div>";
+            }
+
+            var pdfStatusEl = el("pdfGenStatus");
+            if (pdfStatusEl) pdfStatusEl.style.display = "block";
+
+            google.script.run
+              .withSuccessHandler(function (pdfRes) {
+                if (pdfStatusEl) pdfStatusEl.style.display = "none";
+                if (pdfRes && pdfRes.ok) {
+                  el("doneTitle").textContent = "Đã ký xác nhận & xuất Giấy tiếp nhận thành công";
+                  el("doneMsg").textContent =
+                    "Đã gắn chữ ký xác nhận của [" + res.signerName + "] vào Giấy tiếp nhận hồ sơ [" + pageCfg.maHoSo + "] và gửi file PDF về Zalo của bạn.";
+                  if (pdfRes.pdfUrl) {
+                    var dlBtn = el("btnDownloadPdf");
+                    dlBtn.href = pdfRes.pdfUrl;
+                    dlBtn.style.display = "inline-flex";
+                  }
+                } else {
+                  el("doneMsg").textContent =
+                    "Đã lưu chữ ký của [" + res.signerName + "]. File PDF sẽ được gửi bổ sung qua Zalo trong giây lát.";
+                }
+              })
+              .withFailureHandler(function () {
+                if (pdfStatusEl) pdfStatusEl.style.display = "none";
+                el("doneMsg").textContent =
+                  "Đã lưu chữ ký của [" + res.signerName + "]. Hệ thống đang tiếp tục gửi Giấy tiếp nhận qua Zalo.";
+              })
+              .issueCitizenReceiptStep2(res.maHoSo || pageCfg.maHoSo, res.eventId || pageCfg.eventId, res.token || pageCfg.token || "");
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            btn.innerHTML = "Hoàn tất ký &amp; Nhận biên nhận PDF";
+            showError((err && err.message) ? err.message : "Lỗi kết nối máy chủ.");
+          })
+          .submitCitizenSignatureStep1(payload);
+      };
+
+      function init() {
+        var raw = el("initCfgHolder").getAttribute("data-cfg") || "{}";
+        try {
+          pageCfg = JSON.parse(raw);
+        } catch (e) {
+          pageCfg = { ok: false, error: "Dữ liệu khởi tạo không hợp lệ." };
+        }
+
+        if (!pageCfg || !pageCfg.ok) {
+          el("errorView").style.display = "block";
+          el("errorViewMsg").textContent = (pageCfg && pageCfg.error) ? pageCfg.error : "Đường dẫn không hợp lệ hoặc hồ sơ không tồn tại.";
+          return;
+        }
+
+        if (pageCfg.donViTiepNhan || pageCfg.donViChuQuan) {
+          el("brandUnitName").textContent = (pageCfg.donViTiepNhan && pageCfg.donViChuQuan)
+            ? (pageCfg.donViTiepNhan + " • " + pageCfg.donViChuQuan)
+            : (pageCfg.donViTiepNhan || pageCfg.donViChuQuan);
+        }
+        el("metaMa").textContent = pageCfg.maHoSo || "--";
+        el("metaEvent").textContent = pageCfg.eventName || "Kênh chung Chi Đoàn 04";
+        el("metaSigner").textContent = pageCfg.suggestedName || "--";
+        el("metaStatus").textContent = pageCfg.trangThai || "Chờ xử lý";
+
+        if (pageCfg.termsText) {
+          pageCfg.hasTerms = true;
+          renderStructuredTerms(el("termsContent"), pageCfg.termsText);
+        } else {
+          pageCfg.hasTerms = false;
+          el("termsCard").style.display = "none";
+        }
+
+        if (pageCfg.existingSignature && pageCfg.existingSignature.name) {
+          el("alreadySignedBanner").style.display = "block";
+          el("alreadySignedDesc").textContent =
+            pageCfg.existingSignature.name +
+            (pageCfg.existingSignature.signedAt ? (" - lúc " + pageCfg.existingSignature.signedAt) : "");
+        }
+
+        var defName = (pageCfg.existingSignature && pageCfg.existingSignature.name) || pageCfg.suggestedName || "";
+        loadSingleSignatureFont(pageCfg.signatureFont || "Great Vibes");
+        el("inpTypeName").value = defName;
+        el("inpDrawPrintedName").value = defName;
+        el("inpTypeName").addEventListener("input", updateTypePreview);
+        updateTypePreview();
+
+        setupCanvas();
+        window.addEventListener("beforeunload", function (e) {
+          if (!hasCompletedSign && currentMode === "DRAW" && strokes.length > 0) {
+            e.preventDefault();
+            e.returnValue = "";
+          }
+        });
+        el("appView").style.display = "block";
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
